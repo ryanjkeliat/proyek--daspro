@@ -6,7 +6,7 @@ Program berbasis *Command Line Interface* (CLI) menggunakan bahasa pemrograman *
 
 ## Deskripsi Proyek
 
-Pemanfaatan pekarangan rumah membutuhkan perhitungan alokasi ruang, jumlah bibit, estimasi panen, dan jadwal perawatan yang tepat agar lahan terbatas dapat dimanfaatkan secara optimal. Aplikasi ini hadir sebagai alat bantu perencanaan yang mempermudah pengguna—terutama pemula—dalam menyimulasikan penanaman, memantau usia tanaman, hingga mengekspor jadwal perawatan ke kalender digital.
+Pemanfaatan pekarangan rumah membutuhkan perhitungan alokasi ruang, jumlah bibit, estimasi panen, dan jadwal perawatan yang tepat agar lahan terbatas dapat dimanfaatkan secara optimal. Aplikasi ini hadir sebagai alat bantu perencanaan yang mempermudah pengguna terutama pemula dalam menyimulasikan penanaman, memantau usia tanaman, hingga mengekspor jadwal perawatan ke kalender digital.
 
 ---
 
