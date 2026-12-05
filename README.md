@@ -1,5 +1,3 @@
----
-
 ## Identitas Akademik & Tim Pengembang
 
 Proyek ini disusun untuk memenuhi tugas Proyek Akhir Praktikum **Dasar Pemrograman**:
