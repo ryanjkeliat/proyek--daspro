@@ -1,3 +1,25 @@
+---
+
+## Identitas Akademik & Tim Pengembang
+
+Proyek ini disusun untuk memenuhi tugas Proyek Akhir Praktikum **Dasar Pemrograman**:
+
+- **Kelompok:** Kelompok 2 (KOM A2'26)
+- **Program Studi:** D-3 Teknik Informatika
+- **Fakultas:** Fakultas Vokasi
+- **Institusi:** Universitas Sumatera Utara (USU), Medan
+- **Tahun Akademik:** 2026
+
+### Anggota Kelompok
+| Nama Lengkap | NIM |
+| :--- | :---: |
+| **Heryan Jentri Keliat** | 261712044 |
+| **Dennis Alex Candra Napitupulu** | 261712042 |
+| **Nur Hafshah** | 261712025 |
+
+### Pembimbing
+- **Dosen Pengampu:** Bapak Ade Maulana, S.Kom., M.T.I
+- **Asisten Laboratorium:** Prawisdha Rizqya Anhar
 # Sistem Panduan Budidaya & Kalkulator Estimasi Hasil Panen Pekarangan (SDGs 2)
 
 Program berbasis *Command Line Interface* (CLI) menggunakan bahasa pemrograman **Python** untuk membantu perencanaan budidaya tanaman pangan di lahan pekarangan skala rumah tangga. Proyek ini dikembangkan sebagai upaya mendukung target **Sustainable Development Goals (SDGs) Poin 2: *Zero Hunger* (Tanpa Kelaparan)**.
@@ -48,10 +70,27 @@ Program ini memuat **10 jenis tanaman pekarangan** beserta parameter agronomisny
 
 ---
 
-## Struktur File Repositori
+## Arsitektur & Alur Kerja Sistem
 
+Program dibangun dengan pendekatan pemrograman prosedural yang dimodularisasi ke dalam 18 fungsi spesifik menggunakan pustaka bawaan Python (`datetime`):
+
+1. **Validasi Input Tanpa Exception (`angka_valid`, `tanggal_valid`)**
+   - Memeriksa keabsahan angka desimal maupun bulat serta format tanggal `DD-MM-YYYY` (termasuk validasi batas hari per bulan dan tahun kabisat) sebelum dikonversi agar program tidak berhenti mendadak saat terjadi kesalahan ketik.
+2. **Konversi Satuan Presisi (`ke_cm2`)**
+   - Seluruh perhitungan luas lahan ($m^2$) dikonversi ke dalam satuan bilangan bulat $cm^2$ ($\text{luas} \times 10.000$) untuk menghindari galat pembulatan *floating-point* pada operasi pembagian bulat (`//`) saat menentukan kapasitas polybag.
+3. **Penyimpanan Basis Data Teks (`baca_database`, `buat_kode_periode`)**
+   - Data periode tanam disimpan secara persisten pada file `database_pekarangan.txt` dengan pemisah (*delimiter*) tanda pipa (`|`) berformat:
+     ```text
+     KODE_PERIODE|TANGGAL_MULAI|LUAS_TOTAL|KODE_TANAMAN:JUMLAH_BIBIT
+     ```
+   - Kode periode dibuat otomatis secara berurutan (`PT001`, `PT002`, dst.) berdasarkan nomor terbesar yang tersimpan di dalam basis data.
+4. **Integrasi Kalender Digital (`buat_teks_jadwal`, `simpan_jadwal`)**
+   - Jadwal penyiraman, pemupukan susulan berdasarkan Hari Setelah Tanam (HST), dan tanggal panen diformat ke standar ISO (`YYYY-MM-DD`) dan diekspor ke berkas terpisah (`jadwal_PTxxx.txt`) agar mudah disalin ke asisten digital maupun Google Calendar.
+
+---
+
+## Contoh Tampilan & Output Program
+
+### 1. Format Baris pada `database_pekarangan.txt`
 ```text
-├── ProyekDaspro1.py          # Kode sumber utama program 
-├── database_pekarangan.txt   # File penyimpanan data periode tanam (otomatis dibuat saat program berjalan)
-├── jadwal_PT001.txt          # Contoh file output ekspor jadwal tanam per periode
-└── README.md                 # Dokumentasi proyek
+PT001|2026-12-05|2.0|CB:3,SL:5
