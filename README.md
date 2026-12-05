@@ -20,6 +20,7 @@ Proyek ini disusun untuk memenuhi tugas Proyek Akhir Praktikum **Dasar Pemrogram
 ### Pembimbing
 - **Dosen Pengampu:** Bapak Ade Maulana, S.Kom., M.T.I
 - **Asisten Laboratorium:** Prawisdha Rizqya Anhar
+  
 # Sistem Panduan Budidaya & Kalkulator Estimasi Hasil Panen Pekarangan (SDGs 2)
 
 Program berbasis *Command Line Interface* (CLI) menggunakan bahasa pemrograman **Python** untuk membantu perencanaan budidaya tanaman pangan di lahan pekarangan skala rumah tangga. Proyek ini dikembangkan sebagai upaya mendukung target **Sustainable Development Goals (SDGs) Poin 2: *Zero Hunger* (Tanpa Kelaparan)**.
