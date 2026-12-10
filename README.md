@@ -93,3 +93,104 @@ Program dibangun dengan pendekatan pemrograman prosedural yang dimodularisasi ke
 ### 1. Format Baris pada `database_pekarangan.txt`
 ```text
 PT001|2026-12-05|2.0|CB:3,SL:5
+PT002|2026-12-05|50.0|SL:333,BR:200
+```
+Kolom: `KODE_PERIODE|TANGGAL_MULAI|LUAS_PEKARANGAN_M2|KODE_TANAMAN:JUMLAH_BIBIT`
+
+### 2. Output Ringkasan Simulasi
+```text
+RINCIAN RENCANA TANAM
+1. Cabai Rawit (CB)
+   Jumlah bibit       : 3 polybag
+   Luas terpakai      : 0.60 m2
+   Estimasi panen     : 2027-03-20 (umur 105 hari)
+   Estimasi hasil     : 0.26 kg
+   Estimasi hemat     : Rp 20.640
+```
+
+---
+
+## Struktur Repository
+
+```text
+proyek--daspro/
+├── README.md
+├── MAKALAH PROYEK DASPRO ACC.pdf
+└── PROYEK DASPRO/
+    ├── ProyekDaspro.py              # program utama (versi revisi)
+    ├── database_pekarangan.txt      # basis data teks (1 periode = 1 baris)
+    ├── jadwal_PTxxx.txt             # dibuat otomatis saat periode disimpan
+    └── versi_awal/
+        └── ProyekDaspro.py          # arsip versi sebelum revisi
+```
+
+---
+
+## Cara Menjalankan Program
+
+**Prasyarat:** Python 3.10 atau lebih baru (hanya pustaka bawaan, tidak perlu `pip install`).
+
+```bash
+# 1. Ambil repository
+git clone https://github.com/ryanjkeliat/proyek--daspro.git
+cd proyek--daspro
+
+# 2. Masuk ke folder program (penting: berkas database dan jadwal
+dibuat di folder kerja)
+cd "PROYEK DASPRO"
+
+# 3. Jalankan program
+python ProyekDaspro.py
+```
+
+Di Windows, gunakan `python ProyekDaspro.py`; bila perintah tidak dikenali, coba `py ProyekDaspro.py`.
+
+Setelah menu utama tampil:
+1. Pilih `1` untuk membuat periode tanam baru. Masukkan luas pekarangan (contoh `2.5`), lalu tanggal mulai `DD-MM-YYYY` (kosong = hari ini).
+2. Masukkan kode tanaman dan luas alokasi, jawab `y` untuk menambah tanaman lain, atau ketik `SELESAI`.
+3. Periksa ringkasan, jawab `y` untuk menyimpan. Program menampilkan kode periode (`PT001`) dan membuat `jadwal_PT001.txt`.
+4. Pilih `2` dan masukkan kode periode untuk memantau usia tanaman dan sisa hari menuju panen.
+5. Pilih `3` untuk melihat atau menghapus periode tersimpan.
+6. Pilih `0` untuk keluar.
+
+---
+
+## Skenario dan Bukti Pengujian
+
+Pengujian dilakukan secara manual melalui CLI. Kolom bukti diisi dengan tangkapan layar di folder `docs/pengujian/`.
+
+| No | Skenario | Masukan | Hasil yang diharapkan | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | Jalankan program | `python ProyekDaspro.py` | Menu utama tampil, program tidak berhenti | Lulus |
+| 2 | Simpan periode normal | Luas `2.5`, tanggal `28-02-2028`, `SL` 1 m2, `CB` 0.6 m2, konfirmasi `y` | Periode `PT001` tersimpan, `jadwal_PT001.txt` dibuat | Lulus |
+| 3 | Luas bukan angka | `abc` lalu `2.5` | Pesan kesalahan, program meminta ulang tanpa berhenti | Lulus |
+| 4 | Tanggal tidak ada | `31-02-2026` | Ditolak, program meminta ulang | Lulus |
+| 5 | Tanggal 29 Februari tahun non-kabisat | `29-02-2026` | Ditolak sesuai aturan kalender | Lulus |
+| 6 | Alokasi melebihi sisa lahan | Luas `0.1`, alokasi `5` m2 | Pesan "Lahan tidak cukup", pilihan tidak disimpan | Lulus |
+| 7 | Kode tanaman salah | `SB` | Pesan "Kode tanaman tidak ada di daftar" | Lulus |
+| 8 | Batalkan simulasi | Konfirmasi `t` | Tidak ada baris baru di database | Lulus |
+| 9 | Pantau periode | Menu `2`, kode `PT002` | Usia HST, panen tercepat/terakhir, rincian tampil | Lulus |
+| 10 | Kode periode tidak ada | Menu `2`, kode `PT999` | Pesan tidak ditemukan, kembali ke menu | Lulus |
+| 11 | Hapus periode | Menu `3`, kode `PT001`, konfirmasi `y` | Baris terhapus dari database | Lulus |
+| 12 | Ekspor jadwal | Lihat berkas `jadwal_PT001.txt` | Berisi tanggal `YYYY-MM-DD` siram, pupuk, panen | Lulus |
+
+Catatan pengujian: skenario 4–7 adalah uji masukan tidak valid. Pada versi awal, tanggal `29-02-2100` (tahun kelipatan 100 yang bukan kabisat) dan baris database yang rusak menyebabkan program berhenti; keduanya sudah diperbaiki pada versi revisi.
+
+---
+
+## Pembagian Tugas
+
+| Nama | Peran | Bagian |
+| :--- | :--- | :--- |
+| Heryan Jentri Keliat | Ketua, pengembang utama | Struktur data `TANAMAN`, perhitungan bibit dan estimasi panen, menu 1 |
+| Dennis Alex Candra Napitupulu | Pengembang | Menu 2 dan 3 (pantau, hapus), penyimpanan berkas teks |
+| Nur Hafshah | Dokumentasi dan pengujian | README, makalah, skenario pengujian dan tangkapan layar |
+
+---
+
+## Batasan Program
+
+1. Estimasi hasil dan penghematan adalah perkiraan dari parameter proyek, bukan jaminan panen di lapangan.
+2. Harga pasar adalah asumsi proyek, belum bersumber pada pencatatan resmi.
+3. Menghapus periode tanam tidak menghapus berkas `jadwal_PTxxx.txt`; berkas itu dihapus manual bila tidak diperlukan.
+4. Program tidak terhubung langsung ke Google Calendar; teks jadwal disalin manual.
