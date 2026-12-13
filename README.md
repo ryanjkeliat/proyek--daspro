@@ -157,7 +157,7 @@ Setelah menu utama tampil:
 
 ## Skenario dan Bukti Pengujian
 
-Pengujian dilakukan secara manual melalui CLI. Kolom bukti diisi dengan tangkapan layar di folder `docs/pengujian/`.
+Pengujian dilakukan secara manual melalui CLI. Kolom bukti diisi dengan tangkapan layar di folder `Dokumen Project/Skenario_dan_Bukti_Pengujian 1.pdf/`.
 
 | No | Skenario | Masukan | Hasil yang diharapkan | Status |
 | :---: | :--- | :--- | :--- | :---: |
@@ -174,7 +174,7 @@ Pengujian dilakukan secara manual melalui CLI. Kolom bukti diisi dengan tangkapa
 | 11 | Hapus periode | Menu `3`, kode `PT001`, konfirmasi `y` | Baris terhapus dari database | Lulus |
 | 12 | Ekspor jadwal | Lihat berkas `jadwal_PT001.txt` | Berisi tanggal `YYYY-MM-DD` siram, pupuk, panen | Lulus |
 
-Catatan pengujian: skenario 4–7 adalah uji masukan tidak valid. Pada versi awal, tanggal `29-02-2100` (tahun kelipatan 100 yang bukan kabisat) dan baris database yang rusak menyebabkan program berhenti; keduanya sudah diperbaiki pada versi revisi.
+
 
 ---
 
