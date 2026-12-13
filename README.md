@@ -120,8 +120,6 @@ proyek--daspro/
     ├── ProyekDaspro.py              # program utama (versi revisi)
     ├── database_pekarangan.txt      # basis data teks (1 periode = 1 baris)
     ├── jadwal_PTxxx.txt             # dibuat otomatis saat periode disimpan
-    └── versi_awal/
-        └── ProyekDaspro.py          # arsip versi sebelum revisi
 ```
 
 ---
