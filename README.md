@@ -117,7 +117,7 @@ proyek--daspro/
 ├── README.md
 ├── MAKALAH PROYEK DASPRO ACC.pdf
 └── PROYEK DASPRO/
-    ├── ProyekDaspro.py              # program utama (versi revisi)
+    ├── ProyekDaspro.py              # program utama 
     ├── database_pekarangan.txt      # basis data teks (1 periode = 1 baris)
     ├── jadwal_PTxxx.txt             # dibuat otomatis saat periode disimpan
 ```
