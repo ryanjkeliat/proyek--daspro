@@ -115,7 +115,9 @@ RINCIAN RENCANA TANAM
 ```text
 proyek--daspro/
 ├── README.md
-├── MAKALAH PROYEK DASPRO ACC.pdf
+├── Dokumen Project
+    ├── MAKALAH PROYEK DASPRO ACC.pdf
+    ├── Skenario_dan_Bukti_Pengujian 1.pdf
 └── PROYEK DASPRO/
     ├── ProyekDaspro.py              # program utama 
     ├── database_pekarangan.txt      # basis data teks (1 periode = 1 baris)
